@@ -36,6 +36,21 @@ if (form) {
     const formData = new FormData(form);
     if (!formData.get('zdroj')) formData.set('zdroj', location.pathname);
 
+    // Keep Zvedneto details in the message too: the existing Google receiver
+    // may only store the original contact fields. Named fields remain intact.
+    if (formData.get('zdroj') === 'zvedneto') {
+      const details = [
+        ['Firma', formData.get('firma')],
+        ['Obor', formData.get('obor')],
+        ['Zmeškané hovory měsíčně', formData.get('zmeskane_hovory')],
+        ['Pilotní program', formData.get('pilotni_program') || 'Ne'],
+      ].filter(([, value]) => value !== null && value !== '')
+        .map(([label, value]) => `${label}: ${value}`);
+      const message = formData.get('message');
+      if (message) details.push(`Zpráva: ${message}`);
+      formData.set('message', details.join('\n'));
+    }
+
     const toGoogle = fetch(GOOGLE_SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',

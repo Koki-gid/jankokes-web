@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zvedneto — AI asistentka, která zvedne telefon za vás | Jan Kokeš</title>
+<meta name="description" content="Česká AI telefonní asistentka pro malé firmy. Přijme hovor, zapíše kontakt, domluví termín a pošle shrnutí e-mailem. Vyzkoušejte demo.">
+<meta property="og:title" content="Zvedneto — Zvedne to. Vždycky.">
+<meta property="og:description" content="Když nemůžete zvednout telefon, vezme ho Zvedneto. Česky, ve dne v noci. Zavolejte si demo.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<meta property="og:url" content="https://jankokes.cz/zvedneto">
+<meta property="og:image" content="https://jankokes.cz/assets/og-zvedneto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zvedneto – Zvedne to. Vždycky. AI asistentka, která zvedne telefon za vás">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jankokes.cz/assets/og-zvedneto.jpg">
+<link rel="canonical" href="https://jankokes.cz/zvedneto">
+<style>
+  .zv-page { --zv-coral: #FE5D52; }
+  .zv-hero { padding: 72px 24px 56px; background: var(--gray-bg); }
+  .zv-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 12px 0 18px; }
+  .zv-hero .hero-lead { max-width: 640px; }
+  .zv-hero .hero-actions { margin-bottom: 18px; }
+  .zv-logo { width: 360px; max-width: 100%; height: auto; margin-bottom: 26px; }
+  .zv-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; margin-top: 32px; }
+  .zv-steps { list-style: none; display: grid; gap: 16px; margin-top: 28px; }
+  .zv-steps li { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .zv-steps strong { color: var(--navy); font-family: var(--font-display); }
+  .zv-pains { list-style: none; display: grid; gap: 12px; margin-top: 24px; max-width: 760px; }
+  .zv-pains li { border-left: 3px solid var(--zv-coral); padding-left: 16px; }
+  .zv-demo { background: var(--navy); color: #fff; border-radius: var(--radius); padding: clamp(24px, 5vw, 56px); }
+  .zv-demo h2, .zv-demo .kicker { color: #fff; }
+  .zv-demo p { max-width: 720px; }
+  .zv-phone { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 7vw, 4rem); margin: 16px 0; text-decoration: underline; text-decoration-color: var(--zv-coral); text-underline-offset: 10px; }
+  .zv-note { font-size: .9rem; color: var(--ink-soft); margin-top: 14px; }
+  .zv-note a, .zv-text-link { text-decoration: underline; text-underline-offset: 3px; }
+  .zv-pilot { padding: 26px; margin-bottom: 42px; border: 1px solid var(--border); border-left: 4px solid var(--zv-coral); border-radius: var(--radius); background: #fff; }
+  .zv-pilot h2 { font-size: 1.4rem; }
+  .zv-pilot p + p { margin-top: 10px; }
+  .zv-faq details { border-bottom: 1px solid var(--border); padding: 18px 0; max-width: 800px; }
+  .zv-faq summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  .zv-faq p { margin-top: 12px; color: var(--ink-soft); }
+  .zv-page section[id] { scroll-margin-top: 100px; }
+  .zv-page .section-lead { margin-bottom: 24px; }
+  .zv-page .price-footnote { font-size: .9rem; }
+  .zv-page .price-badge { font-size: .875rem; }
+  .zv-page .check-list .zv-optional { font-size: .875rem; color: var(--ink-soft); padding-left: 0; border-top: 1px solid var(--border); margin-top: 12px; }
+  .zv-page .zv-optional::before { content: none; }
+  .zv-page .contact-form select { width: 100%; font: inherit; padding: 12px 38px 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--gray-bg); color: var(--ink); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23041B66' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .zv-page .contact-form input, .zv-page .contact-form textarea, .zv-page .contact-form select { font-size: 1rem; min-width: 0; }
+  .zv-page .contact-form .zv-checkbox { flex-direction: row; align-items: flex-start; font-weight: 500; }
+  .zv-checkbox input { margin-top: 5px; accent-color: var(--blue); }
+  .zv-page :is(input, textarea, select, summary, a):focus-visible { outline: 3px solid var(--blue-light); outline-offset: 3px; }
+  .zv-emergency { width: 100%; }
+  @media (max-width: 540px) {
+    .zv-hero { padding: 48px 20px; }
+    .zv-hero .hero-actions { flex-direction: column; align-items: stretch; }
+    .zv-page .contact-form { padding: 22px; }
+    .zv-page .contact-inner { gap: 28px; }
+    .zv-logo { width: 300px; }
+  }
+</style>
+</head>
+<body class="zv-page">
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="jankokes.cz" class="brand-logo">
+    </a>
+    <nav class="nav-links">
+      <a href="#jak">Jak to funguje</a>
+      <a href="#cenik">Ceník</a>
+      <a href="#otazky">Otázky</a>
+      <a href="index.html">Hlavní web</a>
+    </nav>
+    <a href="#kontakt" class="btn btn-primary nav-cta">Chci Zvedneto</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Otevřít menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="navMobile">
+    <a href="#jak">Jak to funguje</a>
+    <a href="#cenik">Ceník</a>
+    <a href="#otazky">Otázky</a>
+    <a href="index.html">Hlavní web</a>
+    <a href="#kontakt" class="btn btn-primary">Chci Zvedneto</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="zv-hero">
+    <div class="section-inner">
+      <img class="zv-logo" src="assets/logo-zvedneto-web.png" alt="Logo Zvedneto" width="600" height="156">
+      <span class="kicker">// ZVEDNETO</span>
+      <h1>Zvedne to. <span class="accent">Vždycky.</span></h1>
+      <p class="hero-lead">AI asistentka, která vezme telefon, když vy nemůžete.</p>
+      <div class="hero-actions">
+        <a href="tel:+420910082184" class="btn btn-primary">Zavolejte si demo</a>
+        <a href="#kontakt" class="btn btn-ghost">Chci Zvedneto</a>
+      </div>
+      <p class="zv-note">Demo linka: 910 082 184 · česky · 24/7</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <span class="kicker">// ZNÁTE TO?</span>
+      <h2>Ruce plné práce. Telefon zase zvoní.</h2>
+      <p class="section-lead">Každý zmeškaný hovor může být zakázka pro konkurenci. Jenže některé věci z ruky prostě nepustíte.</p>
+      <ul class="zv-pains">
+        <li>Jste na střeše. Telefon dole. Zákazník mezitím volá jinam.</li>
+        <li>Ležíte pod autem. Na další hovor už nemáte třetí ruku.</li>
+        <li>Máte barvu až po lokty. Displej by vám nepoděkoval.</li>
+        <li>Večer obvoláváte zmeškaná čísla. Někteří už mají domluveno.</li>
+      </ul>
+    </div>
+  </section>
+  <section id="jak" class="section section-alt">
+    <div class="section-inner">
+      <span class="kicker">// JAK TO FUNGUJE</span>
+      <h2>Vaše číslo zůstává. Hovory zvedá asistentka.</h2>
+      <ol class="zv-steps">
+        <li><strong>1. Nastavím asistentku na vaši firmu.</strong> Připravím scénář, odpovědi a kalendář. Vše otestuju a spuštění spolu odsouhlasíme.</li>
+        <li><strong>2. Přesměrujete nepřijaté hovory.</strong> Na mobilu zapnete přesměrování na číslo asistentky. Můžete přidat i hovory při obsazení nebo nedostupnosti.</li>
+        <li><strong>3. Vy pracujete, asistentka vyřizuje.</strong> Po každém hovoru dostanete shrnutí e-mailem. Domluvené termíny zapíše do vašeho kalendáře.</li>
+      </ol>
+      <p class="zv-note">Přesměrovaný úsek hovoru platíte podle svého tarifu u operátora. Na předplacené kartě přesměrování obvykle nefunguje.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <span class="kicker">// CO UMÍ</span>
+      <h2>Od prvního „dobrý den“ po termín v kalendáři</h2>
+      <div class="zv-pillars">
+        <article class="card"><h3>Odpoví na dotazy</h3><p>O vaší firmě, službách nebo otevírací době. Odpovědi připravím s vámi.</p></article>
+        <article class="card"><h3>Zapíše kontakt</h3><p>Zjistí jméno, telefon, e-mail a důvod hovoru. Víte, komu a s čím se ozvat.</p></article>
+        <article class="card"><h3>Domluví termín</h3><p>Zapíše schůzku do Google Kalendáře ve všech tarifech. Od Profi na vyžádání po ověření u vás také do kalendáře Outlook.</p></article>
+        <article class="card"><h3>Mluví česky</h3><p>Ve dne v noci. Představí se jako AI asistentka vaší firmy a oznámí nahrávání i zpracování hovoru umělou inteligencí.</p></article>
+        <article class="card"><h3>Pošle shrnutí</h3><p>Po hovoru vám přijde e-mail s tím podstatným. Nemusíte poslouchat vše od začátku.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="section-inner">
+      <div class="zv-demo">
+        <span class="kicker">// VYZKOUŠEJTE SI JI</span>
+        <h2>Zavolejte a zkuste ji nachytat.</h2>
+        <a class="zv-phone" href="tel:+420910082184">910 082 184</a>
+        <p>Na demo lince mluvíte s mou asistentkou. Pro vaši firmu ji nastavím s vaším jménem, odpověďmi a kalendářem.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <span class="kicker">// PRO KOHO</span>
+      <h2>Pro firmy, kde se pracuje rukama. A nejen tam.</h2>
+      <p class="section-lead">Instalatéři, elektrikáři, autoservisy, opraváři, stavební a úklidové firmy. Zkrátka řemeslníci, servisy, malé firmy a živnostníci, kterým během práce unikají hovory.</p>
+    </div>
+  </section>
+  <section id="cenik" class="section section-alt">
+    <div class="section-inner">
+      <div class="zv-pilot">
+        <span class="kicker">// PILOTNÍ PROGRAM</span>
+        <h2>Hledám 5 pilotních firem</h2>
+        <p>Získáte <strong>50% slevu na zřízení a 50% slevu na první měsíční paušál</strong> u kteréhokoli tarifu. Výměnou za zpětnou vazbu, referenci a krátkou případovou studii.</p>
+        <p class="zv-note">Minuty v ceně zůstávají stejné, minuty navíc se účtují za běžnou cenu. Od druhého měsíce platí běžný paušál. Zájem zaškrtněte ve formuláři; dostupnost pilotního místa vám potvrdím osobně.</p>
+      </div>
+      <span class="kicker">// CENÍK</span>
+      <h2>Vyberte podle toho, kolik vám telefon zvoní</h2>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Start</h3><p class="price">990 Kč <span>/ měsíc</span></p>
+          <p class="price-desc">Pro živnostníky.<br>100 minut v ceně · zhruba 50 hovorů<br>Minuta navíc 7 Kč · zřízení 1 990 Kč</p>
+          <ul class="check-list"><li>Jedno číslo asistentky</li><li>Scénář na míru</li><li>Zápis jména, telefonu, e-mailu a důvodu hovoru</li><li>Shrnutí hovorů e-mailem</li><li>Rezervace do Google Kalendáře</li></ul>
+          <a href="#kontakt" class="btn btn-ghost btn-block">Chci Start</a>
+        </article>
+        <article class="price-card price-featured">
+          <span class="price-badge">Doporučeno</span>
+          <h3>Profi</h3><p class="price">1 990 Kč <span>/ měsíc</span></p>
+          <p class="price-desc">Pro firmy s více hovory.<br>300 minut v ceně · zhruba 150 hovorů<br>Minuta navíc 6 Kč · zřízení 2 990 Kč</p>
+          <ul class="check-list"><li>Vše ze Startu</li><li>Na vyžádání po ověření u vás: rezervace do kalendáře Outlook</li><li>Znalosti z vašeho webu</li><li>2 úpravy scénáře měsíčně</li><li>Měsíční přehled</li></ul>
+          <a href="#kontakt" class="btn btn-primary btn-block">Chci Profi</a>
+        </article>
+        <article class="price-card">
+          <h3>Firma</h3><p class="price">4 490 Kč <span>/ měsíc</span></p>
+          <p class="price-desc">Pro rušnější provoz.<br>1 000 minut v ceně · zhruba 500 hovorů<br>Minuta navíc 5 Kč · zřízení 5 990 Kč</p>
+          <ul class="check-list"><li>Vše z Profi</li><li>Více kalendářů</li><li>Prioritní podpora: reakce do 4 pracovních hodin</li><li class="zv-optional">Na vyžádání po ověření u vás: přepojení hovoru na člověka.</li></ul>
+          <a href="#kontakt" class="btn btn-ghost btn-block">Chci tarif Firma</a>
+        </article>
+      </div>
+      <p class="price-footnote">Nejsem plátce DPH — uvedené ceny jsou konečné.</p>
+      <p class="zv-note">Bez závazku: smlouva na dobu neurčitou, výpověď k poslednímu dni měsíce. Paušál se platí měsíčně předem, minuty navíc zpětně. Počet hovorů je orientační a vychází z průměrné délky 2 minuty.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <span class="kicker">// KDO ZA TÍM STOJÍ</span>
+      <h2>Jan Kokeš. Osobně, žádná anonymní podpora.</h2>
+      <p class="section-lead">Jsem AI konzultant. Asistentku vám nastavím na míru, otestuju a starám se o ni. Jednou týdně kontroluju hovory a ladím odpovědi. Je to osobní služba, ne další aplikace, ve které se musíte zorientovat sami.</p>
+      <a href="index.html" class="zv-text-link">Více o mně na hlavním webu</a>
+    </div>
+  </section>
+  <section id="otazky" class="section section-alt zv-faq">
+    <div class="section-inner">
+      <span class="kicker">// OTÁZKY</span><h2>Na co se možná chcete zeptat</h2>
+      <details><summary>Pozná volající, že mluví s AI?</summary><p>Ano. Asistentka hned na začátku řekne, že je AI asistentkou vaší firmy a že se hovor nahrává a zpracovává umělou inteligencí. Představuje se jménem vaší firmy, ne Zvedneta.</p></details>
+      <details><summary>Musím měnit číslo?</summary><p>Ne. Na mobilu si zapnete přesměrování nepřijatých hovorů a vaše číslo zůstává. Přesměrovaný úsek platíte podle tarifu svého operátora; na předplacené kartě to obvykle nejde.</p></details>
+      <details><summary>Co když se asistentka splete?</summary><p>Je to AI, takže se občas splést může. Proto vám po každém hovoru přijde shrnutí, jednou týdně hovory kontroluju a odpovědi ladím. Asistentka nedává závazné cenové nabídky ani odborné rady. Hovory drží krátké a k věci.</p></details>
+      <details><summary>Dostanu také přepisy nebo pravidelný report?</summary><p>Po každém hovoru vám přijde shrnutí e-mailem. Předávání přepisů nebo jejich zpracování do reportu domluvím s vámi podle potřeb vaší firmy, obvykle jednou týdně.</p></details>
+      <details><summary>Co s osobními údaji?</summary><p>Hovory zpracovává hlasová AI ElevenLabs s jazykovým modelem Google Gemini. Telefonní spojení zajišťuje Odorik.cz. Nahrávky a přepisy hovorů se mažou po 30 dnech. Podrobnosti najdete v <a class="zv-text-link" href="ochrana-osobnich-udaju.html">Zásadách ochrany osobních údajů</a>. S každou firmou uzavírám zpracovatelskou smlouvu.</p></details>
+      <details><summary>Umí rezervační systémy, SMS nebo platby?</summary><p>Zatím ne. Ve všech tarifech zapisuje termíny do Google Kalendáře, od Profi na vyžádání po ověření u vás také do kalendáře Outlook. Pokud potřebujete něco dalšího, napište mi a řekneme si, co jde.</p></details>
+      <details><summary>Kolik hovorů zvládne najednou?</summary><p>Až několik hovorů současně, takže volající nenarazí na obsazeno.</p></details>
+      <details><summary>Spojí tísňové volání?</summary><p>Ne. Asistentka nespojuje tísňová volání; v nouzi volejte 112.</p></details>
+      <details><summary>Jak rychle to spustíme?</summary><p>Po vyplnění krátkého dotazníku asistentku nastavím, otestuju a teprve po vašem odsouhlasení ji pustíme naostro.</p></details>
+    </div>
+  </section>
+  <section id="kontakt" class="section section-contact">
+    <div class="section-inner contact-inner">
+      <div class="contact-copy">
+        <span class="kicker">// CHCI ZVEDNETO</span><h2>Ať příští hovor někdo zvedne.</h2>
+        <p class="section-lead">Napište mi pár slov o vaší firmě. Ozvu se a probereme, s čím vám asistentka pomůže.</p>
+        <div class="contact-direct"><a href="mailto:jankokes.ai@gmail.com">jankokes.ai@gmail.com</a></div>
+      </div>
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="933d1fe5-aa3f-4f69-8b33-59ef19b9f9a7">
+        <input type="hidden" name="subject" value="Zvedneto — zájem">
+        <input type="hidden" name="from_name" value="jankokes.cz / Zvedneto">
+        <input type="hidden" name="zdroj" value="zvedneto">
+        <input type="checkbox" name="botcheck" class="hidden-field" style="display:none" tabindex="-1" aria-hidden="true">
+        <label>Jméno *<input type="text" name="name" autocomplete="name" required placeholder="Vaše jméno"></label>
+        <label>Firma *<input type="text" name="firma" autocomplete="organization" required placeholder="Název firmy nebo jméno živnostníka"></label>
+        <label>Obor<select name="obor"><option value="">Vyberte obor (nepovinné)</option><option>Řemeslo</option><option>Servis / autoservis</option><option>Kadeřnictví / kosmetika</option><option>Zdravotnictví</option><option>Jiné</option></select></label>
+        <label>Telefon *<input type="tel" name="phone" autocomplete="tel" required placeholder="+420 …"></label>
+        <label>E-mail *<input type="email" name="email" autocomplete="email" required placeholder="vas@email.cz"></label>
+        <label>Kolik hovorů vám zhruba měsíčně uteče? (nepovinné)<input type="number" name="zmeskane_hovory" min="0" step="1" placeholder="Stačí odhad"></label>
+        <label>Zpráva (nepovinné)<textarea name="message" rows="3" placeholder="S čím vám má asistentka pomoci?"></textarea></label>
+        <label class="zv-checkbox"><input type="checkbox" name="pilotni_program" value="Ano"><span>Mám zájem o pilotní program</span></label>
+        <button type="submit" class="btn btn-primary btn-block">Chci Zvedneto</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+        <p class="zv-note">Údaje použiji jen k vyřízení poptávky. <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/koki_photo.png" alt="Jan Kokeš" class="footer-photo">
+      <span>jankokes.cz</span>
+    </div>
+    <p>© 2026 Jan Kokeš – AI &amp; Automation. Všechna práva vyhrazena. · <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></p>
+    <p class="zv-emergency">Zvedneto nespojuje tísňová volání. V nouzi volejte 112.</p>
+  </div>
+</footer>
+
+<script src="script.js?v=4"></script>
+</body>
+</html>
